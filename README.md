@@ -30,6 +30,10 @@ A OpenShock Application with module support. This allows you to install modules 
 [OpenShock Desktop Contributors](https://github.com/OpenShock/Desktop/graphs/contributors)
 Make sure to also check out the contributors of the modules.
 
-## Support
+## Security
 
-You can support the OpenShock Dev team here: [Sponsor OpenShock](https://github.com/sponsors/OpenShock)
+Found a security vulnerability? **Please do not open a public issue.** Report it privately as described in the [OpenShock security policy](https://github.com/OpenShock/.github/blob/master/SECURITY.md).
+
+## Sponsor
+
+You can support the OpenShock dev team here: [Sponsor OpenShock](https://github.com/sponsors/OpenShock)
