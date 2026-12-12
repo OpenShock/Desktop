@@ -242,5 +242,12 @@
         </Style.Animations>
     </Style>
 
+    <!-- ===== Window caption buttons =====
+         Fluent draws them 30px tall at the top of a titlebar we make as tall as the sidebar's logo block (see
+         MainWindow). Without the fixed height they stretch to the full titlebar, like the system's own buttons do. -->
+    <Style Selector="WindowDrawnDecorations /template/ StackPanel#PART_OverlayPanel > Button">
+        <Setter Property="Height" Value="NaN" />
+    </Style>
+
     <StyleInclude Source="avares://OpenShock.Desktop/Theming/Controls.axaml" />
 </Styles>
