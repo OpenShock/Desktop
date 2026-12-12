@@ -10,54 +10,90 @@
         xmlns:v="using:OpenShock.Desktop.Views"
         xmlns:p="using:OpenShock.Desktop.Views.Pages"
         xmlns:t="using:OpenShock.Desktop.Theming"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
         x:Class="OpenShock.Desktop.Views.MainWindow"
         x:DataType="vm:ShellViewModel"
         Title="OpenShock"
         Width="1280" Height="800" MinWidth="1000" MinHeight="600"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaTitleBarHeightHint="62"
+        chrome:WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton">
 
-    <Grid RowDefinitions="1,*">
-        <Border Grid.Row="0" Background="{DynamicResource DividerBrush}" />
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="250,1,*">
+        <!-- The titlebar, when the window is extended into its decorations (Windows, see the code-behind): an empty
+             drag strip as tall as the decorations (0 otherwise), with the caption buttons drawn over its right end.
+             The sidebar runs up through it, its logo standing in for the window title. Its height (the
+             ExtendClientAreaTitleBarHeightHint above) is the sidebar's logo block plus its separator, 61 + 1, so the
+             breadcrumb lines up with the logo and its divider with the sidebar separator. -->
+        <Border Grid.Row="0" Grid.ColumnSpan="3" Background="Transparent"
+                Height="{Binding $parent[Window].WindowDecorationMargin.Top}"
+                chrome:WindowDecorationProperties.ElementRole="TitleBar" />
 
-        <Grid Grid.Row="1" ColumnDefinitions="250,1,*" IsVisible="{Binding IsStarted}">
-            <v:SidebarView Grid.Column="0" DataContext="{Binding Sidebar}" />
-            <Border Grid.Column="1" Background="{DynamicResource DividerBrush}" />
+        <!-- Where you are, at the start of the titlebar over the page. Clicks go through to the drag strip. -->
+        <Border Grid.Row="0" Grid.Column="2" Height="{Binding $parent[Window].WindowDecorationMargin.Top}"
+                BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1"
+                ClipToBounds="True" IsHitTestVisible="False" IsVisible="{Binding IsStarted}">
+            <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center"
+                        DataContext="{Binding Sidebar, DataType=vm:ShellViewModel}" x:DataType="vm:SidebarViewModel"
+                        IsVisible="{Binding PageTitle, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Panel Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <t:IconView Data="{Binding PageIcon.Geometry}" Width="18" Height="18"
+                                Foreground="{DynamicResource PrimaryBrush}"
+                                IsVisible="{Binding PageIcon.Image, Converter={x:Static ObjectConverters.IsNull}}" />
+                    <Image Source="{Binding PageIcon.Image}"
+                           IsVisible="{Binding PageIcon.Image, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </Panel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                            IsVisible="{Binding PageSection, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <TextBlock Classes="body2 muted" Text="{Binding PageSection}" VerticalAlignment="Center" />
+                    <t:IconView Data="{x:Static t:MaterialIcons.ChevronRight}" Width="16" Height="16" Margin="4,0"
+                                Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Classes="body2" Text="{Binding PageTitle}" FontWeight="Medium" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+            </StackPanel>
+        </Border>
 
-            <Panel Grid.Column="2" x:Name="PageHost">
-                <ContentControl Content="{Binding Navigator.CurrentPage}" IsVisible="{Binding !Navigator.IsWebViewActive}">
-                    <ContentControl.DataTemplates>
-                        <p:PageViewLocator />
-                    </ContentControl.DataTemplates>
-                </ContentControl>
+        <v:SidebarView Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" DataContext="{Binding Sidebar}"
+                       IsVisible="{Binding $parent[Window].((vm:ShellViewModel)DataContext).IsStarted}" />
+        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Background="{DynamicResource DividerBrush}"
+                IsVisible="{Binding IsStarted}" />
 
-                <!-- Snackbars, top right like MudBlazor's. Only over native pages: over the webview they would be
-                     hidden, so the Notifier sends those to the Blazor UI instead. -->
-                <ItemsControl ItemsSource="{Binding Notifier.Toasts}" IsVisible="{Binding !Navigator.IsWebViewActive}"
-                              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="24">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Spacing="8" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="nav:ToastViewModel">
-                            <Border Classes="toast" Background="{Binding Background}">
-                                <Grid ColumnDefinitions="Auto,*,Auto">
-                                    <t:IconView Data="{Binding Icon}" Width="22" Height="22" Margin="0,0,12,0" />
-                                    <TextBlock Grid.Column="1" Classes="body2" Text="{Binding Message}" TextWrapping="Wrap"
-                                               VerticalAlignment="Center" />
-                                    <Button Grid.Column="2" Classes="icon" Padding="6" Margin="8,0,0,0"
-                                            Foreground="White" Command="{Binding DismissCommand}">
-                                        <t:IconView Data="{x:Static t:MaterialIcons.Close}" Width="18" Height="18" />
-                                    </Button>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </Panel>
-        </Grid>
+        <Panel Grid.Row="1" Grid.Column="2" x:Name="PageHost" IsVisible="{Binding IsStarted}">
+            <ContentControl Content="{Binding Navigator.CurrentPage}" IsVisible="{Binding !Navigator.IsWebViewActive}">
+                <ContentControl.DataTemplates>
+                    <p:PageViewLocator />
+                </ContentControl.DataTemplates>
+            </ContentControl>
 
-        <v:StartupView Grid.Row="1" DataContext="{Binding Startup}" IsVisible="{Binding !IsStarted}" />
+            <!-- Snackbars, top right like MudBlazor's. Only over native pages: over the webview they would be
+                 hidden, so the Notifier sends those to the Blazor UI instead. -->
+            <ItemsControl ItemsSource="{Binding Notifier.Toasts}" IsVisible="{Binding !Navigator.IsWebViewActive}"
+                          HorizontalAlignment="Right" VerticalAlignment="Top" Margin="24">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="nav:ToastViewModel">
+                        <Border Classes="toast" Background="{Binding Background}">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <t:IconView Data="{Binding Icon}" Width="22" Height="22" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="1" Classes="body2" Text="{Binding Message}" TextWrapping="Wrap"
+                                           VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Classes="icon" Padding="6" Margin="8,0,0,0"
+                                        Foreground="White" Command="{Binding DismissCommand}">
+                                    <t:IconView Data="{x:Static t:MaterialIcons.Close}" Width="18" Height="18" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Panel>
+
+        <v:StartupView Grid.Row="1" Grid.ColumnSpan="3" DataContext="{Binding Startup}"
+                       IsVisible="{Binding !IsStarted}" />
     </Grid>
 </Window>

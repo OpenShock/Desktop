@@ -9,6 +9,7 @@
              xmlns:v="using:OpenShock.Desktop.Views"
              xmlns:t="using:OpenShock.Desktop.Theming"
              xmlns:svg="using:Avalonia.Svg.Skia"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
              x:Class="OpenShock.Desktop.Views.SidebarView"
              x:DataType="vm:SidebarViewModel"
              Background="{DynamicResource SurfaceBrush}">
@@ -71,9 +72,11 @@
 
     <DockPanel>
 
-        <!-- Logo -->
+        <!-- Logo. It sits in the window's titlebar when the window draws its own (MainWindow), so it doubles as
+             the drag area there and the click to the dashboard only applies elsewhere. -->
         <StackPanel DockPanel.Dock="Top">
-            <Button Classes="icon" CornerRadius="0" Padding="16,8" HorizontalAlignment="Left"
+            <Button Classes="icon" CornerRadius="0" Padding="16,8" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left" chrome:WindowDecorationProperties.ElementRole="TitleBar"
                     Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:SidebarViewModel.DashboardRoute}">
                 <Panel Width="218" Height="45">
                     <svg:Svg Path="avares://OpenShock.Desktop/Assets/Images/NavbarLogo.svg" />
@@ -219,7 +222,8 @@
         </StackPanel>
 
         <!-- Navigation -->
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <!-- The scrollbar would sit on top of the active marker at the right edge; the wheel still scrolls. -->
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
             <StackPanel>
                 <ItemsControl ItemsSource="{Binding MainItems}" />
 

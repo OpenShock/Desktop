@@ -30,6 +30,10 @@ public partial class MainWindow : Window, IDialogHost
     public MainWindow()
     {
         InitializeComponent();
+
+        // Draw the titlebar ourselves, in the app's colours, instead of the light system one. Windows only: macOS
+        // keeps its traffic lights and Linux its window manager's decorations.
+        if (OperatingSystem.IsWindows()) ExtendClientAreaToDecorationsHint = true;
     }
 
     public MainWindow(BlazorServerHost host, OpenShockConfig config) : this()

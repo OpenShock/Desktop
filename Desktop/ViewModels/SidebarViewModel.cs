@@ -97,6 +97,15 @@ public sealed partial class SidebarViewModel : ViewModelBase
     [ObservableProperty] public partial bool IsSettingsActive { get; set; }
     [ObservableProperty] public partial bool IsLogsActive { get; set; }
 
+    /// <summary>The page on screen, for the titlebar. Null on a page without a sidebar entry.</summary>
+    [ObservableProperty] public partial string? PageTitle { get; set; }
+
+    /// <summary>The module group the page belongs to, shown before <see cref="PageTitle"/>. Null for anything else.</summary>
+    [ObservableProperty] public partial string? PageSection { get; set; }
+
+    /// <summary>The icon of the page's sidebar entry, the module's for a module page.</summary>
+    [ObservableProperty] public partial ModuleIcon? PageIcon { get; set; }
+
     [RelayCommand]
     private void Navigate(string route) => _navigator.Navigate(route);
 
@@ -107,6 +116,39 @@ public sealed partial class SidebarViewModel : ViewModelBase
 
         IsSettingsActive = Routes.Matches(path, SettingsRoute);
         IsLogsActive = Routes.Matches(path, LogsRoute);
+
+        UpdatePageTitle(path);
+    }
+
+    private void UpdatePageTitle(string path)
+    {
+        string? section = null, title = null;
+        ModuleIcon? icon = null;
+
+        foreach (var item in MainItems.Concat(ModuleItems))
+        {
+            if (item.IsActive) (title, icon) = (item.Title, item.Icon);
+            else if (item.Children.FirstOrDefault(c => c.IsActive) is { } child)
+                (section, title, icon) = (item.Title, child.Title, item.Icon);
+            else continue;
+            break;
+        }
+
+        // Pages reached from the footer rather than a nav link.
+        if (title is null)
+        {
+            var footerPage = IsSettingsActive ? ("Settings", MaterialIcons.Settings)
+                : IsLogsActive ? ("Logs", MaterialIcons.Article)
+                : Routes.Matches(path, Routes.Debug) ? ("Debug", MaterialIcons.BugReport)
+                : Routes.Matches(path, Routes.Login) ? ("Login", MaterialIcons.Login)
+                : default((string, Geometry)?);
+            if (footerPage is var (footerTitle, footerIcon))
+                (title, icon) = (footerTitle, ModuleIcon.FromGeometry(footerIcon));
+        }
+
+        PageSection = section;
+        PageTitle = title;
+        PageIcon = icon;
     }
 
     private void RebuildModuleItems()
