@@ -113,10 +113,13 @@ for name in "${!DIRECT_REFS[@]}"; do
   PKG_REFS="$PKG_REFS    <PackageReference Include=\"$name\" Version=\"$version\" />"$'\n'
 done
 
+# Same target framework as the host, so packages that only ship for it still restore.
+HOST_TFM=$(sed -n 's:.*<TargetFramework>\(.*\)</TargetFramework>.*:\1:p' "$DESKTOP_CSPROJ" | head -n 1)
+
 cat > "$TMPDIR/HostDeps.csproj" <<CSPROJ
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>$HOST_TFM</TargetFramework>
     <OutputType>Library</OutputType>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>

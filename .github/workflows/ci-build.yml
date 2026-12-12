@@ -47,7 +47,7 @@ jobs:
 
       - name: Run module loader tests
         # TUnit ships its own runner via Microsoft.Testing.Platform; the test project is
-        # an Exe. `dotnet run` invokes that runner directly and works on net10 without the
+        # an Exe. `dotnet run` invokes that runner directly and works on net10+ without the
         # legacy VSTest bridge.
         run: dotnet run --project Desktop.ModuleManager.Tests/Desktop.ModuleManager.Tests.csproj -c Release -- --report-trx --report-trx-filename test-results.trx --results-directory ${{ github.workspace }}/test-results
 
@@ -100,8 +100,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The installer takes its icon from the app's assets.
           sparse-checkout: |
             Installer
+            Desktop/Assets/Images
 
       - name: Download artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
