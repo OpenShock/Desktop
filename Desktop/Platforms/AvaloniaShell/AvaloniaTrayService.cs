@@ -12,7 +12,7 @@ namespace OpenShock.Desktop.Platforms.AvaloniaShell;
 public sealed class AvaloniaTrayService : ITrayService, IAsyncDisposable
 {
     private readonly OpenShockHubClient _apiHubClient;
-    private readonly List<IAsyncDisposable> _subscriptions = [];
+    private readonly List<IDisposable> _subscriptions = [];
     private TrayIcon? _tray;
 
     public AvaloniaTrayService(OpenShockHubClient apiHubClient)
@@ -22,10 +22,10 @@ public sealed class AvaloniaTrayService : ITrayService, IAsyncDisposable
 
     public async Task Initialize()
     {
-        _subscriptions.Add(await _apiHubClient.OnReconnecting.SubscribeAsync(_ => HubStateChanged()).ConfigureAwait(false));
-        _subscriptions.Add(await _apiHubClient.OnReconnected.SubscribeAsync(_ => HubStateChanged()).ConfigureAwait(false));
-        _subscriptions.Add(await _apiHubClient.OnClosed.SubscribeAsync(_ => HubStateChanged()).ConfigureAwait(false));
-        _subscriptions.Add(await _apiHubClient.OnConnected.SubscribeAsync(_ => HubStateChanged()).ConfigureAwait(false));
+        _subscriptions.Add(_apiHubClient.OnReconnecting.Subscribe(_ => HubStateChanged()));
+        _subscriptions.Add(_apiHubClient.OnReconnected.Subscribe(_ => HubStateChanged()));
+        _subscriptions.Add(_apiHubClient.OnClosed.Subscribe(_ => HubStateChanged()));
+        _subscriptions.Add(_apiHubClient.OnConnected.Subscribe(_ => HubStateChanged()));
 
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
@@ -79,7 +79,7 @@ public sealed class AvaloniaTrayService : ITrayService, IAsyncDisposable
         if (_disposed) return;
         _disposed = true;
 
-        foreach (var subscription in _subscriptions) await subscription.DisposeAsync();
+        foreach (var subscription in _subscriptions) subscription.Dispose();
 
         if (_tray is not null)
         {

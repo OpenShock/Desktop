@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <!--
           Stays Exe: Microsoft.AspNetCore.App.Internal.Assets only adds _framework/blazor.web.js to projects whose
           OutputType is exactly 'Exe'. The Windows apphost still gets the GUI subsystem (no console window) through

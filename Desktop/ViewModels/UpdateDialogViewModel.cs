@@ -20,7 +20,7 @@ public sealed partial class UpdateDialogViewModel : ViewModelBase
         Version = updater.LatestReleaseInfo?.Version.ToString() ?? string.Empty;
         ReleaseNotes = updater.LatestReleaseInfo?.Response.Body ?? string.Empty;
 
-        Track(updater.DownloadProgress.ValueUpdated.SubscribeAsync(progress => OnUiAsync(() =>
+        Track(updater.DownloadProgress.ValueUpdated.Subscribe(progress => OnUiAsync(() =>
         {
             Progress = progress;
             IsDownloaded = Math.Abs(progress - 100) < 0.0001;

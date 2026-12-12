@@ -62,11 +62,11 @@ public sealed class StartupService
         _logger.LogDebug("Fetching repositories");
         await Status.Update("Fetching repositories");
 
-        await using (await _repositoryManager.FetcherState.ValueUpdated.SubscribeAsync(
+        using (_repositoryManager.FetcherState.ValueUpdated.Subscribe(
                          _ => UpdateStateForRepositories()))
-        await using (await _repositoryManager.FetchedRepositories.ValueUpdated.SubscribeAsync(_ =>
+        using (_repositoryManager.FetchedRepositories.ValueUpdated.Subscribe(_ =>
                          UpdateStateForRepositories()))
-        await using (await _repositoryManager.RepositoriesStateChanged.SubscribeAsync(_ =>
+        using (_repositoryManager.RepositoriesStateChanged.Subscribe(_ =>
                          UpdateStateForRepositories()))
         {
             try

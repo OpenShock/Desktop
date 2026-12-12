@@ -82,7 +82,7 @@ public sealed class RepositoryManager
         
         foreach (var repoLoadContext in newRepositories)
         {
-            await repoLoadContext.Value.State.ValueUpdated.SubscribeAsync(_ => _repositoriesStateChanged.InvokeAsyncParallel(repoLoadContext.Key));
+            repoLoadContext.Value.State.ValueUpdated.Subscribe(_ => _repositoriesStateChanged.InvokeAsyncParallel(repoLoadContext.Key));
             // We don't need to care about disposing this, we will just let it be garbage collected when we clear the repositories
             
             try

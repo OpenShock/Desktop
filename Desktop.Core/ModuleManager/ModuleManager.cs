@@ -27,7 +27,7 @@ public sealed class ModuleManager : IAsyncDisposable
     private readonly ILogger<ModuleManager> _logger;
     private readonly RepositoryManager _repositoryManager;
     private readonly ConfigManager _configManager;
-    private readonly IAsyncDisposable _repositoryUpdatedSubscription;
+    private readonly IDisposable _repositoryUpdatedSubscription;
     
     public IMinimalEventObservable ModulesLoaded => _modulesLoaded;
     private readonly MinimalEvent _modulesLoaded = new();
@@ -68,11 +68,11 @@ public sealed class ModuleManager : IAsyncDisposable
         _repositoryManager = repositoryManager;
         _configManager = configManager;
 
-        _repositoryUpdatedSubscription = _repositoryManager.RepositoriesUpdated.SubscribeAsync(() =>
+        _repositoryUpdatedSubscription = _repositoryManager.RepositoriesUpdated.Subscribe(() =>
         {
             RefreshRepositoryInformationOnLoaded();
             return Task.CompletedTask;
-        }).Result;
+        });
     }
 
     #region Tasks
@@ -579,11 +579,12 @@ public sealed class ModuleManager : IAsyncDisposable
 
     private bool _disposed;
 
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
     {
-        if (_disposed) return;
+        if (_disposed) return ValueTask.CompletedTask;
         _disposed = true;
-        await _repositoryUpdatedSubscription.DisposeAsync();
+        _repositoryUpdatedSubscription.Dispose();
+        return ValueTask.CompletedTask;
     }
 }
 

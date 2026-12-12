@@ -30,8 +30,8 @@ public static class Shell
         await host.StartAsync();
 
         // A second launch forwards here over the pipe instead of starting another instance.
-        await host.Services.GetRequiredService<PipeServerService>().OnMessageReceived
-            .SubscribeAsync(_ =>
+        host.Services.GetRequiredService<PipeServerService>().OnMessageReceived
+            .Subscribe(_ =>
             {
                 ShowMainWindow();
                 return Task.CompletedTask;

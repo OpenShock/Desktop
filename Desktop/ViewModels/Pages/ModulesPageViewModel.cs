@@ -38,9 +38,9 @@ public sealed partial class ModulesPageViewModel : PageViewModel
         Refresh();
 
         // Repositories are usually still being fetched when this page opens, and the lists are built from them.
-        Track(_repositoryManager.FetcherState.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_repositoryManager.FetchedRepositories.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_repositoryManager.RepositoriesStateChanged.SubscribeAsync(_ => OnUiAsync(Refresh)));
+        Track(_repositoryManager.FetcherState.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_repositoryManager.FetchedRepositories.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_repositoryManager.RepositoriesStateChanged.Subscribe(_ => OnUiAsync(Refresh)));
     }
 
     [ObservableProperty] public partial ModulesTab Tab { get; set; }

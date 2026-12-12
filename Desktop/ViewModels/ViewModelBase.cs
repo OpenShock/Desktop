@@ -9,7 +9,6 @@ namespace OpenShock.Desktop.ViewModels;
 /// </summary>
 public abstract class ViewModelBase : ObservableObject, IAsyncDisposable
 {
-    private readonly List<Task<IAsyncDisposable>> _asyncSubscriptions = [];
     private readonly List<IDisposable> _subscriptions = [];
     private bool _disposed;
 
@@ -26,8 +25,6 @@ public abstract class ViewModelBase : ObservableObject, IAsyncDisposable
         return Task.CompletedTask;
     }
 
-    protected void Track(ValueTask<IAsyncDisposable> subscription) => _asyncSubscriptions.Add(subscription.AsTask());
-
     protected void Track(IDisposable subscription) => _subscriptions.Add(subscription);
 
     public virtual async ValueTask DisposeAsync()
@@ -36,7 +33,6 @@ public abstract class ViewModelBase : ObservableObject, IAsyncDisposable
         _disposed = true;
 
         foreach (var subscription in _subscriptions) subscription.Dispose();
-        foreach (var subscription in _asyncSubscriptions) await (await subscription).DisposeAsync();
 
         GC.SuppressFinalize(this);
     }

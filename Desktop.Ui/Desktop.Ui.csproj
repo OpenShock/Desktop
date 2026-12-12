@@ -6,7 +6,7 @@
       Static files (css, images, fonts) stay in the app's wwwroot so they keep their root-relative paths.
     -->
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <AssemblyName>OpenShock.Desktop.Ui</AssemblyName>
         <RootNamespace>OpenShock.Desktop</RootNamespace>
         <IsPackable>false</IsPackable>

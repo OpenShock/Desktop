@@ -19,8 +19,8 @@ public sealed partial class StartupViewModel : ViewModelBase
         _startupService = startupService;
         Update();
 
-        Track(startupService.Status.Updated.SubscribeAsync(_ => OnUiAsync(Update)));
-        Track(startupService.IsStarted.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Update)));
+        Track(startupService.Status.Updated.Subscribe(_ => OnUiAsync(Update)));
+        Track(startupService.IsStarted.ValueUpdated.Subscribe(_ => OnUiAsync(Update)));
     }
 
     private void Update()

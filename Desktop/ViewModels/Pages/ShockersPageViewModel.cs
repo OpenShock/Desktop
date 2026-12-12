@@ -33,8 +33,8 @@ public sealed partial class ShockersPageViewModel : PageViewModel
         _hubManager = Get<BackendHubManager>();
 
         Refresh();
-        Track(_api.Hubs.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_api.SharedOwners.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
+        Track(_api.Hubs.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_api.SharedOwners.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
     }
 
     [ObservableProperty] public partial string Description { get; set; } = string.Empty;

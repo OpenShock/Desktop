@@ -53,12 +53,12 @@ public sealed partial class DashboardPageViewModel : PageViewModel
             (_, _) => RefreshHubs());
         _latencyRefresh.Start();
 
-        Track(Get<StatusHandler>().OnWebsocketStatusChanged.SubscribeAsync(() => OnUiAsync(Refresh)));
+        Track(Get<StatusHandler>().OnWebsocketStatusChanged.Subscribe(() => OnUiAsync(Refresh)));
         // Connections open lazily and are pruned when idle, so GetClient flips with nothing else changing.
-        Track(_liveControlManager.OnStateUpdated.SubscribeAsync(() => OnUiAsync(Refresh)));
-        Track(_api.Hubs.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_api.SharedOwners.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_authService.AuthState.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
+        Track(_liveControlManager.OnStateUpdated.Subscribe(() => OnUiAsync(Refresh)));
+        Track(_api.Hubs.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_api.SharedOwners.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_authService.AuthState.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
         Track(_moduleManager.ModulesLoaded.Subscribe(() => OnUi(Refresh)));
     }
 

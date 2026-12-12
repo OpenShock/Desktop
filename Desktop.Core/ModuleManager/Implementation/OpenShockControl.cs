@@ -13,15 +13,15 @@ public class OpenShockControl : IOpenShockControl, IAsyncDisposable
     private readonly BackendHubManager _backendHubManager;
     private readonly LiveControlManager _liveControlManager;
 
-    private readonly IAsyncDisposable _onShockerLogSubscription;
-    private readonly IAsyncDisposable _onControlSentSubscription;
+    private readonly IDisposable _onShockerLogSubscription;
+    private readonly IDisposable _onControlSentSubscription;
     
     public OpenShockControl(BackendHubManager backendHubManager, LiveControlManager liveControlManager)
     {
         _backendHubManager = backendHubManager;
         _liveControlManager = liveControlManager;
         
-        _onShockerLogSubscription = _backendHubManager.OnShockerLog.SubscribeAsync(args =>
+        _onShockerLogSubscription = _backendHubManager.OnShockerLog.Subscribe(args =>
         {
             var logEvent = args.LogEventArgs;
             var sender = logEvent.Sender;
@@ -52,14 +52,14 @@ public class OpenShockControl : IOpenShockControl, IAsyncDisposable
             };
 
             return args.IsRemote ? _onRemoteControlledShocker.InvokeAsyncParallel(baseArgs) : _onLocalControlledShocker.InvokeAsyncParallel(baseArgs);
-        }).AsTask().Result;
+        });
 
-        _onControlSentSubscription = _backendHubManager.OnControlSent.SubscribeAsync(args =>
+        _onControlSentSubscription = _backendHubManager.OnControlSent.Subscribe(args =>
             _onLocalControlSent.InvokeAsyncParallel(new LocalControlArgs
             {
                 Shocks = args.Shocks.Select(SdkDtoMappings.ToModuleBaseControl).ToImmutableArray(),
                 CustomName = args.CustomName
-            })).AsTask().Result;
+            }));
     }
     
     public Task Control(IEnumerable<ShockerControl> shocks, string? customName = null)
@@ -97,14 +97,15 @@ public class OpenShockControl : IOpenShockControl, IAsyncDisposable
 
     private bool _disposed;
     
-    public async ValueTask DisposeAsync()
+    public ValueTask DisposeAsync()
     {
-        if (_disposed) return;
+        if (_disposed) return ValueTask.CompletedTask;
         _disposed = true;
         
-        await _onShockerLogSubscription.DisposeAsync();
-        await _onControlSentSubscription.DisposeAsync();
+        _onShockerLogSubscription.Dispose();
+        _onControlSentSubscription.Dispose();
         GC.SuppressFinalize(this);
+        return ValueTask.CompletedTask;
     }
     
     ~OpenShockControl()

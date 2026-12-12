@@ -38,11 +38,11 @@ public sealed class BackendHubManager
         _openShockHubClient = openShockHubClient;
         _openShockApi = openShockApi;
         
-        _openShockHubClient.OnWelcome.SubscribeAsync(Welcome).AsTask().Wait();;
-        _openShockHubClient.OnLog.SubscribeAsync(OnShockerLogHandler).AsTask().Wait();
-        _openShockHubClient.OnHubUpdate.SubscribeAsync(DeviceUpdate).AsTask().Wait();
+        _openShockHubClient.OnWelcome.Subscribe(Welcome);
+        _openShockHubClient.OnLog.Subscribe(OnShockerLogHandler);
+        _openShockHubClient.OnHubUpdate.Subscribe(DeviceUpdate);
 
-        _openShockHubClient.OnHubStatus.SubscribeAsync(HubStatus).AsTask().Wait();
+        _openShockHubClient.OnHubStatus.Subscribe(HubStatus);
     }
 
     private Task Welcome(string connectionId)

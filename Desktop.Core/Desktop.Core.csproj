@@ -5,7 +5,7 @@
       module loading, updates. Headless mode runs on this alone.
     -->
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <AssemblyName>OpenShock.Desktop.Core</AssemblyName>
         <RootNamespace>OpenShock.Desktop</RootNamespace>
         <IsPackable>false</IsPackable>

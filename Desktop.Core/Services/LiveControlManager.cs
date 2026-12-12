@@ -61,12 +61,12 @@ public sealed class LiveControlManager : IAsyncDisposable
         // ones. Opening happens lazily when a control frame is actually sent.
         backendHubManager.OnHubStatusUpdated.Throttle(TimeSpan.FromMilliseconds(500)).Subscribe(_ => PruneConnections());
 
-        hubClient.OnHubUpdate.SubscribeAsync(_ =>
+        hubClient.OnHubUpdate.Subscribe(_ =>
         {
             _logger.LogDebug("Device update received, pruning stale live control connections");
             PruneConnections();
             return Task.CompletedTask;
-        }).AsTask().Wait();
+        });
 
         _sweepTask = OsTask.Run(() => SweepLoop(_cts.Token));
     }
@@ -241,7 +241,7 @@ public sealed class LiveControlManager : IAsyncDisposable
     {
         var client = connection.Client;
 
-        await client.State.Updated.SubscribeAsync(async state =>
+        client.State.Updated.Subscribe(async state =>
         {
             _logger.LogTrace("Live control connection for hub [{HubId}] status updated {Status}", hubId, state);
 
@@ -252,7 +252,7 @@ public sealed class LiveControlManager : IAsyncDisposable
             await _onStateUpdated.InvokeAsyncParallel();
         });
 
-        await client.OnDispose.SubscribeAsync(async () =>
+        client.OnDispose.Subscribe(async () =>
         {
             if (_connections.TryRemove(hubId, out _))
                 _logger.LogDebug("Live control connection for hub [{HubId}] disposed itself", hubId);

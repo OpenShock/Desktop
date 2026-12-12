@@ -4,28 +4,28 @@
   <ItemGroup>
     <!-- ModuleBase itself — always host-provided, version intentionally omitted -->
     <OpenShockHostAssembly Include="OpenShock.Desktop.ModuleBase" />
-    <OpenShockHostAssembly Include="OpenShock.MinimalEvents" Version="0.0.1" />
+    <OpenShockHostAssembly Include="OpenShock.MinimalEvents" Version="1.0.0" />
 
     <!-- UI framework -->
-    <OpenShockHostAssembly Include="MudBlazor" Version="9.11.0" />
+    <OpenShockHostAssembly Include="MudBlazor" Version="9.15.0" />
 
     <!-- OpenShock SDKs -->
-    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp" Version="0.0.45" />
-    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp.Hub" Version="0.0.45" />
-    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp.Live" Version="0.0.45" />
+    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp" Version="0.0.46" />
+    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp.Hub" Version="0.0.46" />
+    <OpenShockHostAssembly Include="OpenShock.SDK.CSharp.Live" Version="0.0.46" />
 
     <!-- Logging -->
-    <OpenShockHostAssembly Include="Serilog" Version="4.4.0" />
-    <OpenShockHostAssembly Include="Serilog.Extensions.Hosting" Version="10.0.0" />
-    <OpenShockHostAssembly Include="Serilog.Extensions.Logging" Version="10.0.0" />
-    <OpenShockHostAssembly Include="Serilog.Sinks.Console" Version="6.1.1" />
-    <OpenShockHostAssembly Include="Serilog.Sinks.Debug" Version="3.0.0" />
-    <OpenShockHostAssembly Include="Serilog.Sinks.File" Version="7.0.0" />
+    <OpenShockHostAssembly Include="Serilog" Version="4.4.2" />
+    <OpenShockHostAssembly Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Serilog.Extensions.Logging" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Serilog.Sinks.Console" Version="6.1.2" />
+    <OpenShockHostAssembly Include="Serilog.Sinks.Debug" Version="3.0.1" />
+    <OpenShockHostAssembly Include="Serilog.Sinks.File" Version="8.0.0" />
 
     <!-- Microsoft.Extensions -->
 
     <!-- ASP.NET Core / SignalR -->
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.12" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
 
     <!-- Other host dependencies -->
     <OpenShockHostAssembly Include="System.Reactive" Version="7.0.0" />
@@ -33,65 +33,65 @@
     <OpenShockHostAssembly Include="OneOf" Version="3.0.271" />
     <OpenShockHostAssembly Include="CommandLineParser" Version="2.9.1" />
     <OpenShockHostAssembly Include="dnlib" Version="4.5.0" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components.Web" Version="10.0.12" />
-    <OpenShockHostAssembly Include="LucHeart.WebsocketLibrary" Version="1.2.0" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Authorization" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components.Forms" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Connections.Abstractions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Http.Connections.Client" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Http.Connections.Common" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Metadata" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Client.Core" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Common" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Protocols.Json" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Diagnostics" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Diagnostics.Abstractions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Features" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.FileProviders.Abstractions" Version="10.0.0" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.0" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Localization" Version="10.0.1" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.1" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Logging" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Options" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Primitives" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.Extensions.Validation" Version="10.0.12" />
-    <OpenShockHostAssembly Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
-    <OpenShockHostAssembly Include="Microsoft.JSInterop" Version="10.0.12" />
-    <OpenShockHostAssembly Include="OpenShock.Internal.Common" Version="1.1.0" />
-    <OpenShockHostAssembly Include="Avalonia" Version="12.2.0" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <OpenShockHostAssembly Include="LucHeart.WebsocketLibrary" Version="1.4.0" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Authorization" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Components.Forms" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Connections.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Http.Connections.Client" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Http.Connections.Common" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.Metadata" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Client.Core" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Common" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.AspNetCore.SignalR.Protocols.Json" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Diagnostics" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Diagnostics.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Features" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.FileProviders.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Localization" Version="11.0.0" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Options" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Primitives" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.Extensions.Validation" Version="11.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
+    <OpenShockHostAssembly Include="Microsoft.JSInterop" Version="11.0.1" />
+    <OpenShockHostAssembly Include="OpenShock.Internal.Common" Version="1.4.0" />
+    <OpenShockHostAssembly Include="Avalonia" Version="12.2.1" />
     <OpenShockHostAssembly Include="Avalonia.Angle.Windows.Natives" Version="2.1.27548.20260419" />
     <OpenShockHostAssembly Include="Avalonia.BuildServices" Version="12.0.0" />
     <OpenShockHostAssembly Include="Avalonia.Controls.WebView" Version="12.1.2" />
-    <OpenShockHostAssembly Include="Avalonia.Desktop" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Fonts.Inter" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.FreeDesktop" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.FreeDesktop.AtSpi" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.HarfBuzz" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Native" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Remote.Protocol" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Skia" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Themes.Fluent" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.Win32" Version="12.2.0" />
-    <OpenShockHostAssembly Include="Avalonia.X11" Version="12.2.0" />
-    <OpenShockHostAssembly Include="HarfBuzzSharp" Version="8.3.1.3" />
-    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.Linux" Version="8.3.1.3" />
-    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="8.3.1.3" />
-    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.Win32" Version="8.3.1.3" />
-    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.macOS" Version="8.3.1.3" />
+    <OpenShockHostAssembly Include="Avalonia.Desktop" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.FreeDesktop" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.FreeDesktop.AtSpi" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.HarfBuzz" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Native" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Remote.Protocol" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Skia" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.Win32" Version="12.2.1" />
+    <OpenShockHostAssembly Include="Avalonia.X11" Version="12.2.1" />
+    <OpenShockHostAssembly Include="HarfBuzzSharp" Version="14.4.0" />
+    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.4.0" />
+    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="14.4.0" />
+    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.Win32" Version="14.4.0" />
+    <OpenShockHostAssembly Include="HarfBuzzSharp.NativeAssets.macOS" Version="14.4.0" />
     <OpenShockHostAssembly Include="MicroCom.Runtime" Version="0.11.7" />
-    <OpenShockHostAssembly Include="SkiaSharp" Version="3.119.4" />
-    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
-    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.WebAssembly" Version="3.119.4" />
-    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
-    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.macOS" Version="3.119.4" />
+    <OpenShockHostAssembly Include="SkiaSharp" Version="4.151.1" />
+    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.Linux" Version="4.151.1" />
+    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.151.1" />
+    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.Win32" Version="4.151.1" />
+    <OpenShockHostAssembly Include="SkiaSharp.NativeAssets.macOS" Version="4.151.1" />
     <OpenShockHostAssembly Include="Tmds.DBus.Protocol" Version="0.94.1" />
   </ItemGroup>
 

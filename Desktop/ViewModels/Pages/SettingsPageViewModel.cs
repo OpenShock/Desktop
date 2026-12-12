@@ -38,11 +38,11 @@ public sealed partial class SettingsPageViewModel : PageViewModel
         RefreshUpdater();
         RefreshRepositories();
 
-        Track(_updater.CheckingForUpdate.ValueUpdated.SubscribeAsync(_ => OnUiAsync(RefreshUpdater)));
-        Track(_updater.UpdateAvailable.ValueUpdated.SubscribeAsync(_ => OnUiAsync(RefreshUpdater)));
-        Track(_repositoryManager.FetcherState.ValueUpdated.SubscribeAsync(_ => OnUiAsync(RefreshRepositories)));
-        Track(_repositoryManager.FetchedRepositories.ValueUpdated.SubscribeAsync(_ => OnUiAsync(RefreshRepositories)));
-        Track(_repositoryManager.RepositoriesStateChanged.SubscribeAsync(_ => OnUiAsync(RefreshRepositories)));
+        Track(_updater.CheckingForUpdate.ValueUpdated.Subscribe(_ => OnUiAsync(RefreshUpdater)));
+        Track(_updater.UpdateAvailable.ValueUpdated.Subscribe(_ => OnUiAsync(RefreshUpdater)));
+        Track(_repositoryManager.FetcherState.ValueUpdated.Subscribe(_ => OnUiAsync(RefreshRepositories)));
+        Track(_repositoryManager.FetchedRepositories.ValueUpdated.Subscribe(_ => OnUiAsync(RefreshRepositories)));
+        Track(_repositoryManager.RepositoriesStateChanged.Subscribe(_ => OnUiAsync(RefreshRepositories)));
     }
 
     public bool IsWindows => OperatingSystem.IsWindows();

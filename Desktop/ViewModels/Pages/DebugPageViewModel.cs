@@ -17,7 +17,7 @@ public sealed partial class DebugPageViewModel : PageViewModel
         _moduleManager = Get<ModuleManager.ModuleManager>();
 
         Refresh();
-        Track(_authService.AuthState.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
+        Track(_authService.AuthState.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
         Track(_moduleManager.ModulesLoaded.Subscribe(() => OnUi(Refresh)));
     }
 

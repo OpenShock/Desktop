@@ -14,10 +14,10 @@ public sealed class StatusHandler
     {
         _logger = logger;
         
-        hubClient.OnReconnecting.SubscribeAsync(_ => _onWebsocketStatusChanged.InvokeAsyncParallel()).AsTask().Wait();
-        hubClient.OnReconnected.SubscribeAsync(_ => _onWebsocketStatusChanged.InvokeAsyncParallel()).AsTask().Wait();
-        hubClient.OnClosed.SubscribeAsync(_ => _onWebsocketStatusChanged.InvokeAsyncParallel()).AsTask().Wait();
-        hubClient.OnConnected.SubscribeAsync(_ => _onWebsocketStatusChanged.InvokeAsyncParallel()).AsTask().Wait();
-        liveControlManager.OnStateUpdated.SubscribeAsync(() => _onWebsocketStatusChanged.InvokeAsyncParallel()).AsTask().Wait();
+        hubClient.OnReconnecting.Subscribe(_ => _onWebsocketStatusChanged.InvokeAsyncParallel());
+        hubClient.OnReconnected.Subscribe(_ => _onWebsocketStatusChanged.InvokeAsyncParallel());
+        hubClient.OnClosed.Subscribe(_ => _onWebsocketStatusChanged.InvokeAsyncParallel());
+        hubClient.OnConnected.Subscribe(_ => _onWebsocketStatusChanged.InvokeAsyncParallel());
+        liveControlManager.OnStateUpdated.Subscribe(() => _onWebsocketStatusChanged.InvokeAsyncParallel());
     }
 }

@@ -32,7 +32,7 @@ public sealed partial class LoginPageViewModel : PageViewModel
         RebuildServers(backend == ProductionServer ? null : backend);
 
         // A browser login hands the token back through the openshock:// URI, which reaches us over the pipe.
-        Track(Get<PipeServerService>().OnTokenReceived.SubscribeAsync(TokenReceived));
+        Track(Get<PipeServerService>().OnTokenReceived.Subscribe(TokenReceived));
     }
 
     // ===== Browser login =====

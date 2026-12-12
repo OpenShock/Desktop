@@ -72,13 +72,13 @@ public sealed partial class SidebarViewModel : ViewModelBase
         UpdateActive(_navigator.CurrentPath);
 
         var statusHandler = services.GetRequiredService<StatusHandler>();
-        Track(statusHandler.OnWebsocketStatusChanged.SubscribeAsync(() => OnUiAsync(Refresh)));
-        Track(_liveControlManager.OnStateUpdated.SubscribeAsync(() => OnUiAsync(Refresh)));
-        Track(_api.Hubs.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_api.SharedOwners.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_authService.AuthState.ValueUpdated.SubscribeAsync(HandleAuthStateChanged));
-        Track(_updater.CheckingForUpdate.ValueUpdated.SubscribeAsync(_ => OnUiAsync(Refresh)));
-        Track(_updater.UpdateAvailable.ValueUpdated.SubscribeAsync(OnUpdateAvailableChanged));
+        Track(statusHandler.OnWebsocketStatusChanged.Subscribe(() => OnUiAsync(Refresh)));
+        Track(_liveControlManager.OnStateUpdated.Subscribe(() => OnUiAsync(Refresh)));
+        Track(_api.Hubs.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_api.SharedOwners.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_authService.AuthState.ValueUpdated.Subscribe(HandleAuthStateChanged));
+        Track(_updater.CheckingForUpdate.ValueUpdated.Subscribe(_ => OnUiAsync(Refresh)));
+        Track(_updater.UpdateAvailable.ValueUpdated.Subscribe(OnUpdateAvailableChanged));
         Track(_moduleManager.ModulesLoaded.Subscribe(() => OnUi(() =>
         {
             RebuildModuleItems();
