@@ -3,7 +3,7 @@
     <!--
       The Blazor UI: pages, components, the module component activator and the theme. Hosted by the app, which
       serves it over loopback (see Desktop/Platforms/AvaloniaShell/BlazorServerHost.cs).
-      Static files (css, images, fonts) stay in the app's wwwroot so they keep their root-relative paths.
+      Static files (css, fonts, js) stay in the app's wwwroot so they keep their root-relative paths.
     -->
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>

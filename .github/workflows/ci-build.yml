@@ -184,9 +184,9 @@ jobs:
             "${APPDIR}/usr/share/applications/OpenShock.Desktop.desktop"
           cp packaging/appimage/OpenShock.Desktop.desktop "${APPDIR}/OpenShock.Desktop.desktop"
 
-          install -m 0644 Desktop/wwwroot/images/Icon512.png \
+          install -m 0644 Desktop/Assets/Images/Icon512.png \
             "${APPDIR}/usr/share/icons/hicolor/512x512/apps/openshock-desktop.png"
-          cp Desktop/wwwroot/images/Icon512.png "${APPDIR}/openshock-desktop.png"
+          cp Desktop/Assets/Images/Icon512.png "${APPDIR}/openshock-desktop.png"
 
           # The published binary needs to be executable
           chmod +x "${APPDIR}/usr/bin/OpenShock.Desktop"

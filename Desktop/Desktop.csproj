@@ -14,7 +14,7 @@
         <AssemblyName>OpenShock.Desktop</AssemblyName>
         <RootNamespace>OpenShock.Desktop</RootNamespace>
 
-        <ApplicationIcon>wwwroot/images/openshock-icon.ico</ApplicationIcon>
+        <ApplicationIcon>Assets/Images/openshock-icon.ico</ApplicationIcon>
         <!-- Without the supported OS list, NativeWebView cannot create its child window on Windows. -->
         <ApplicationManifest>Platforms/AvaloniaShell/app.manifest</ApplicationManifest>
         <SelfContained>true</SelfContained>
@@ -22,7 +22,7 @@
         <!-- After RuntimeIdentifier, which it depends on. -->
         <_UseWindowsGraphicalUserInterface Condition="$(RuntimeIdentifier.StartsWith('win'))">true</_UseWindowsGraphicalUserInterface>
 
-        <PackageIcon>wwwroot/images/Icon512.png</PackageIcon>
+        <PackageIcon>Assets/Images/Icon512.png</PackageIcon>
 
         <ResourceLanguages>en</ResourceLanguages>
         <SatelliteResourceLanguages>en-US;en</SatelliteResourceLanguages>
@@ -59,11 +59,6 @@
     <ItemGroup>
       <!-- Brings Desktop.Core (and ModuleBase) with it. -->
       <ProjectReference Include="..\Desktop.Ui\Desktop.Ui.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\deps\MudBlazor\MudBlazor.min.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\deps\MudBlazor\MudBlazor.min.js" />
     </ItemGroup>
 
     <ItemGroup>

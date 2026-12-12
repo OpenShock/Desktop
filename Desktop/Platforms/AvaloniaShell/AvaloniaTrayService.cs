@@ -29,12 +29,9 @@ public sealed class AvaloniaTrayService : ITrayService, IAsyncDisposable
 
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
-            var iconPath = Path.Combine(AppContext.BaseDirectory, "wwwroot", "images",
-                OperatingSystem.IsWindows() ? "openshock-icon.ico" : "Icon512.png");
-
             _tray = new TrayIcon
             {
-                Icon = new WindowIcon(iconPath),
+                Icon = AppIcon.Create(),
                 ToolTipText = "OpenShock",
                 Menu = BuildMenu(),
                 IsVisible = true

@@ -42,8 +42,8 @@ public partial class MainWindow : Window, IDialogHost
         _config = config;
         _logger = host.Services.GetRequiredService<ILogger<MainWindow>>();
 
-        Icon = new WindowIcon(Path.Combine(AppContext.BaseDirectory, "wwwroot", "images",
-            OperatingSystem.IsWindows() ? "openshock-icon.ico" : "Icon512.png"));
+        Icon = AppIcon.Create();
+        if (OperatingSystem.IsWindows()) Win32TaskbarIcon.Apply(this);
 
         _viewModel = new ShellViewModel(host.Services, this);
         _viewModel.Sidebar.UpdateDialogRequested += ShowUpdateDialog;
