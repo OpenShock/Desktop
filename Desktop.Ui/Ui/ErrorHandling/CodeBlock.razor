@@ -45,7 +45,21 @@
     private async Task CopyTextToClipboard()
     {
         // The page is served from http://127.0.0.1, which browsers treat as a secure context.
-        await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value);
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value);
+        }
+        catch (JSDisconnectedException)
+        {
+            return; // The page is going away, nobody is left to tell.
+        }
+        catch (JSException)
+        {
+            // writeText rejects when the page lacks focus or clipboard permission.
+            Snackbar.Add("Could not copy to clipboard", Severity.Error);
+            return;
+        }
+
         Snackbar.Add("Copied to clipboard", Severity.Success);
     }
 
