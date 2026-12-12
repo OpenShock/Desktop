@@ -53,18 +53,6 @@
     </UserControl.DataTemplates>
 
     <UserControl.Styles>
-        <Style Selector="svg|Svg.logo-ring">
-            <Style.Animations>
-                <Animation Duration="0:0:10" IterationCount="INFINITE">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="RotateTransform.Angle" Value="0" />
-                    </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="RotateTransform.Angle" Value="360" />
-                    </KeyFrame>
-                </Animation>
-            </Style.Animations>
-        </Style>
         <Style Selector="ItemsControl.children Button.nav">
             <Setter Property="Padding" Value="32,10,16,10" />
         </Style>
@@ -79,15 +67,9 @@
                     HorizontalContentAlignment="Left" chrome:WindowDecorationProperties.ElementRole="TitleBar"
                     Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:SidebarViewModel.DashboardRoute}">
                 <Panel Width="218" Height="45">
-                    <svg:Svg Path="avares://OpenShock.Desktop/Assets/Images/NavbarLogo.svg" />
-                    <!-- The ring turns slowly, as the SVG's animateTransform does in the browser. The origin is the
-                         ring's centre within the logo. -->
-                    <svg:Svg Classes="logo-ring" Path="avares://OpenShock.Desktop/Assets/Images/NavbarLogoRing.svg"
-                             RenderTransformOrigin="5.998%,50%">
-                        <svg:Svg.RenderTransform>
-                            <RotateTransform />
-                        </svg:Svg.RenderTransform>
-                    </svg:Svg>
+                    <!-- The SVG spins its ring itself (animateTransform). The default animation backend, native
+                         composition, draws almost none of it, so it plays on the render loop instead. -->
+                    <svg:Svg Path="avares://OpenShock.Desktop/Assets/Images/NavbarLogo.svg" AnimationBackend="RenderLoop" />
                 </Panel>
             </Button>
             <Separator Classes="middle" Margin="16,0,16,5" />
