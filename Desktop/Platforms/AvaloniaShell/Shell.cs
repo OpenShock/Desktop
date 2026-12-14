@@ -16,18 +16,18 @@ public static class Shell
     private static IClassicDesktopStyleApplicationLifetime? _lifetime;
     private static MainWindow? _mainWindow;
 
-    internal static async Task StartAsync(IClassicDesktopStyleApplicationLifetime lifetime, BlazorServerHost host)
+    internal static void Start(IClassicDesktopStyleApplicationLifetime lifetime, BlazorServerHost host)
     {
         _lifetime = lifetime;
 
         var config = host.Services.GetRequiredService<ConfigManager>().Config;
         _mainWindow = new MainWindow(host, config);
 
-        // Show straight away, so there is something on screen while the host boots.
+        // Show straight away, so there is something on screen while the services start.
         if (!config.App.MinimizeOnLaunch) _mainWindow.Show();
 
+        // The Blazor server is not started here: the main window starts it with the first Blazor module page.
         host.Services.StartOpenShockDesktopServices(false);
-        await host.StartAsync();
 
         // A second launch forwards here over the pipe instead of starting another instance.
         host.Services.GetRequiredService<PipeServerService>().OnMessageReceived
@@ -36,8 +36,6 @@ public static class Shell
                 ShowMainWindow();
                 return Task.CompletedTask;
             });
-
-        _mainWindow.OnHostReady();
     }
 
     public static void ShowMainWindow() => Dispatcher.UIThread.Post(() =>

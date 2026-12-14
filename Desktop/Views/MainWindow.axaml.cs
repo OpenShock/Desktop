@@ -20,7 +20,7 @@ public partial class MainWindow : Window, IDialogHost
     private readonly ILogger<MainWindow> _logger = null!;
     private readonly ShellViewModel _viewModel = null!;
     private NativeWebView? _webView;
-    private bool _hostReady;
+    private bool _webViewStarting;
     private UpdateDialog? _updateDialog;
 
     /// <summary>Set when the app is really quitting, so closing is no longer intercepted.</summary>
@@ -54,13 +54,6 @@ public partial class MainWindow : Window, IDialogHost
         UiLogSink.ErrorNotification = message => _viewModel.Notifier.Show(message, UiNotificationSeverity.Error);
 
         Opened += (_, _) => _viewModel.Sidebar.ShowPendingUpdate();
-    }
-
-    /// <summary>The page host is listening, so module pages can be shown. Call once.</summary>
-    public void OnHostReady()
-    {
-        _hostReady = true;
-        if (_viewModel.Navigator.IsWebViewActive) EnsureWebView();
     }
 
     // ===== Dialogs =====
@@ -112,14 +105,34 @@ public partial class MainWindow : Window, IDialogHost
     }
 
     /// <summary>
-    /// Creates the webview the first time a module page is opened. Most sessions never open one, and the webview is
-    /// a browser process of its own.
+    /// Starts the Blazor server and creates the webview the first time a Blazor module page is opened. Most sessions
+    /// never open one: the server is a listening port and the webview a browser process of its own.
     /// </summary>
-    private void EnsureWebView()
+    private async void EnsureWebView()
     {
-        if (_webView is not null || !_hostReady) return;
+        if (_webView is not null || _webViewStarting) return;
+        _webViewStarting = true;
 
-        _webView = new NativeWebView();
+        try
+        {
+            await _host.EnsureStartedAsync();
+        }
+        catch (Exception e)
+        {
+            // Logged errors are shown as a message, and the next module page tries again.
+            _logger.LogError(e, "Could not start the server for module pages");
+            return;
+        }
+        finally
+        {
+            _webViewStarting = false;
+        }
+
+        _webView = new NativeWebView
+        {
+            // The user may have moved on to a native page while the server was starting.
+            IsVisible = _viewModel.Navigator.IsWebViewActive
+        };
         _webView.EnvironmentRequested += OnEnvironmentRequested;
         _webView.NavigationStarted += OnNavigationStarted;
         _webView.NewWindowRequested += OnNewWindowRequested;

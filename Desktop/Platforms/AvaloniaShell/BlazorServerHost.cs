@@ -10,7 +10,9 @@ using OpenShock.Desktop.Ui;
 namespace OpenShock.Desktop.Platforms.AvaloniaShell;
 
 /// <summary>
-/// Serves the Blazor UI with Blazor Server on loopback, for the <see cref="MainWindow"/> webview to show.
+/// Serves the Blazor UI with Blazor Server on loopback, for the <see cref="MainWindow"/> webview to show. Also
+/// holds the app's services, which are available straight away; the server itself only starts once a Blazor page is
+/// needed (<see cref="EnsureStartedAsync"/>).
 /// </summary>
 /// <remarks>
 /// Avalonia's NativeWebView cannot answer requests itself (it can only edit request headers), so the
@@ -27,11 +29,14 @@ public sealed class BlazorServerHost : IAsyncDisposable
 
     private readonly string _secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
 
+    private readonly Lock _startLock = new();
+    private Task? _start;
+
     public WebApplication App { get; }
 
     public IServiceProvider Services => App.Services;
 
-    /// <summary>Only valid after <see cref="StartAsync"/>.</summary>
+    /// <summary>Only valid once <see cref="EnsureStartedAsync"/> has completed.</summary>
     public Uri BaseAddress { get; private set; } = null!;
 
     /// <summary>Hands the webview its session cookie, then redirects to <paramref name="path"/>.</summary>
@@ -82,12 +87,36 @@ public sealed class BlazorServerHost : IAsyncDisposable
             .AddInteractiveServerRenderMode();
     }
 
-    public async Task StartAsync()
+    /// <summary>
+    /// Starts listening, the first time a Blazor page is about to be shown. The app's services live in this host
+    /// but run without it, so a session that never opens a Blazor module page never opens the port either. Safe to
+    /// call repeatedly and from any thread; a failed start is tried again on the next call.
+    /// </summary>
+    public Task EnsureStartedAsync()
+    {
+        lock (_startLock)
+        {
+            if (_start is null || _start.IsFaulted || _start.IsCanceled) _start = StartAsync();
+            return _start;
+        }
+    }
+
+    private async Task StartAsync()
     {
         await App.StartAsync();
         var address = App.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses
             .Single();
         BaseAddress = new Uri(address);
+    }
+
+    /// <summary>Stops the server if it was ever started.</summary>
+    public async Task StopAsync()
+    {
+        Task? start;
+        lock (_startLock) start = _start;
+        if (start is not { IsCompletedSuccessfully: true }) return;
+
+        await App.StopAsync();
     }
 
     /// <summary>Whether <paramref name="uri"/> points at this host, as opposed to the outside world.</summary>

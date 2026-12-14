@@ -94,7 +94,7 @@ public static class AvaloniaEntryPoint
             // one keep the process alive.
             var shutdown = Task.Run(async () =>
             {
-                await host.App.StopAsync();
+                await host.StopAsync();
                 await host.DisposeAsync();
             });
             if (!shutdown.Wait(ShutdownTimeout)) Console.WriteLine("Shutdown timed out, exiting anyway.");
@@ -133,7 +133,7 @@ public sealed class ShellApplication : Application
         ThemeApplier.Apply(_host.Services.GetRequiredService<ConfigManager>().Config.App.Theme);
     }
 
-    public override async void OnFrameworkInitializationCompleted()
+    public override void OnFrameworkInitializationCompleted()
     {
         base.OnFrameworkInitializationCompleted();
 
@@ -141,7 +141,7 @@ public sealed class ShellApplication : Application
 
         try
         {
-            await Shell.StartAsync(lifetime, _host);
+            Shell.Start(lifetime, _host);
         }
         catch (Exception e)
         {
