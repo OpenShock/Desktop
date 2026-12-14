@@ -34,6 +34,15 @@ public static class AvaloniaEntryPoint
     [DllImport("kernel32.dll")]
     private static extern bool AttachConsole(int pid);
 
+    /// <summary>
+    /// Windows groups taskbar buttons by this ID. It is the one the installer gives the Start menu shortcut, so the
+    /// running window shares a button (and its pin) with the shortcut instead of getting one of its own.
+    /// </summary>
+    private const string AppUserModelId = "OpenShock";
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern int SetCurrentProcessExplicitAppUserModelID(string appId);
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -65,6 +74,9 @@ public static class AvaloniaEntryPoint
         // We are the instance that stays up, so nobody is going to forward this to us over the
         // pipe. Hand it to the host instead once it has booted.
         StartupUri.Capture(options.Uri);
+
+        // Before any window exists: Windows reads the ID when it creates the taskbar button.
+        if (OperatingSystem.IsWindows()) SetCurrentProcessExplicitAppUserModelID(AppUserModelId);
 
         if (options.Headless)
         {
