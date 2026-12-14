@@ -46,8 +46,12 @@ Reference Avalonia so it is compiled against but never shipped. The app provides
 copy:
 
 ```xml
-<PackageReference Include="Avalonia" Version="12.2.0" ExcludeAssets="runtime" PrivateAssets="all" />
+<PackageReference Include="Avalonia" Version="12.2.1" ExcludeAssets="runtime" PrivateAssets="all" />
+<!-- Optional: the app's own controls (SectionCard, LabeledRow, IconView, MaterialIcons). Also provided by the app. -->
+<PackageReference Include="OpenShock.Desktop.Controls" ExcludeAssets="runtime" PrivateAssets="all" />
 ```
+
+`OpenShock.Desktop.Controls` has the same version as this package. Its README lists the controls and style classes.
 
 Then point a navigation item at your control:
 
@@ -80,6 +84,7 @@ How the app builds and hosts the page:
   - Text classes: `h5`, `h6`, `subtitle2`, `body2`, `caption`, `secondary`.
   - Button classes: `filled`, `outlined`, `text`, `small`, and `primary` / `success` / `warning` / `info` as colours.
   - Switch: `CheckBox` with class `switch`.
+  - Cards, settings rows and icons: the controls in `OpenShock.Desktop.Controls` (see above).
 - **Icons.** Navigation icons can be `avares://` paths to SVGs or images in your module (as `AvaloniaResource`), next
   to the embedded resource paths and SVG strings that already work.
 

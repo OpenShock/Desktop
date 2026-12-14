@@ -1,42 +1,43 @@
 <!--
-  A native (Avalonia) module page. It uses the app's look through its resource keys (SurfaceBrush, PrimaryBrush, ...)
-  and style classes (h6, body2, secondary, Button.filled, ...), which every page in the app shares.
+  A native (Avalonia) module page. It looks like the app's own pages by using the app's controls from the
+  OpenShock.Desktop.Controls package (SectionCard, LabeledRow, MaterialIcons, ...), its style classes (h6, body2,
+  Button.filled, ...) and its resource keys (SurfaceBrush, PrimaryBrush, ...).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OpenShock.Desktop.Controls"
+             xmlns:t="using:OpenShock.Desktop.Theming"
              xmlns:local="using:OpenShock.Desktop.Modules.ExampleModule"
              x:Class="OpenShock.Desktop.Modules.ExampleModule.NativePage"
              x:DataType="local:NativePage">
 
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Spacing="16" MaxWidth="780">
+    <ScrollViewer Classes="page">
+        <StackPanel Classes="page narrow">
             <StackPanel>
                 <TextBlock Classes="h6" Text="Native page" />
                 <TextBlock Classes="body2 secondary" TextWrapping="Wrap"
                            Text="An Avalonia page from a module, drawn by the app itself rather than in the webview." />
             </StackPanel>
 
-            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource DividerBrush}"
-                    BorderThickness="1" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="12">
+            <c:SectionCard Header="Counter" Icon="{x:Static t:MaterialIcons.Bolt}">
+                <StackPanel Spacing="12" Margin="0,0,0,12">
                     <TextBlock Classes="body2" Text="{Binding Greeting}" />
 
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <Button Classes="filled" Content="Count" Click="OnCount" />
+                        <Button Classes="filled" Content="Count" Click="OnCount"
+                                c:ButtonAssist.Icon="{x:Static t:MaterialIcons.Add}" />
                         <TextBlock x:Name="CountText" Text="Clicked 0 times" VerticalAlignment="Center"
                                    Foreground="{DynamicResource PrimaryBrush}" />
                     </StackPanel>
                 </StackPanel>
-            </Border>
+            </c:SectionCard>
 
-            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource DividerBrush}"
-                    BorderThickness="1" CornerRadius="8" Padding="16">
-                <StackPanel Spacing="12">
-                    <TextBlock Classes="body2" TextWrapping="Wrap"
-                               Text="An exception from a module page closes that page instead of the app." />
-                    <Button Classes="outlined" Content="Throw" HorizontalAlignment="Left" Click="OnThrow" />
-                </StackPanel>
-            </Border>
+            <c:SectionCard Header="Errors" Icon="{x:Static t:MaterialIcons.BugReport}" IsCollapsible="True">
+                <c:LabeledRow Label="Throw from the page"
+                              Description="An exception from a module page closes that page instead of the app.">
+                    <Button Classes="outlined" Content="Throw" Click="OnThrow" />
+                </c:LabeledRow>
+            </c:SectionCard>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+      The controls and styles the app's native pages are built from (SectionCard, LabeledRow, IconView, the
+      Material icons, button and input styles), shared with modules so their native pages look the same.
+      The app ships this assembly; modules compile against it and never bundle it.
+    -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Configurations>Debug;Release</Configurations>
+        <AssemblyName>OpenShock.Desktop.Controls</AssemblyName>
+        <RootNamespace>OpenShock.Desktop</RootNamespace>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>OpenShock Desktop Controls</Title>
+        <PackageIcon>Icon512.png</PackageIcon>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <Description>The controls and styles of OpenShock Desktop's native pages, for module pages built with Avalonia.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include=".\README.md" Pack="true" PackagePath="\" />
+        <None Include="..\Desktop\Assets\Images\Icon512.png" Pack="true" PackagePath="$(PackageIcon)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <!-- Only for MaterialIcons: MudBlazor's icons are constants, compiled in, so it is never needed at runtime. -->
+        <PackageReference Include="MudBlazor" ExcludeAssets="runtime" PrivateAssets="all" />
+    </ItemGroup>
+
+</Project>

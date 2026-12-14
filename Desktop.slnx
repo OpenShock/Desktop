@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Desktop/Desktop.csproj" />
+  <Project Path="Desktop.Controls/Desktop.Controls.csproj" />
   <Project Path="Desktop.Core/Desktop.Core.csproj" />
   <Project Path="Desktop.Ui/Desktop.Ui.csproj" />
   <Project Path="ExampleModule/ExampleModule.csproj" />

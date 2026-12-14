@@ -4,6 +4,7 @@
   <ItemGroup>
     <!-- ModuleBase itself — always host-provided, version intentionally omitted -->
     <OpenShockHostAssembly Include="OpenShock.Desktop.ModuleBase" />
+    <OpenShockHostAssembly Include="OpenShock.Desktop.Controls" />
     <OpenShockHostAssembly Include="OpenShock.MinimalEvents" Version="1.0.0" />
 
     <!-- UI framework -->

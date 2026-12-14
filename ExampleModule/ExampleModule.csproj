@@ -18,6 +18,9 @@
 
     <ItemGroup>
       <ProjectReference Include="..\ModuleBase\ModuleBase.csproj" />
+      <!-- The app's controls (SectionCard, ...), for the native page. Compiled against, never shipped: the app provides it.
+           A module outside this repo references the OpenShock.Desktop.Controls package the same way. -->
+      <ProjectReference Include="..\Desktop.Controls\Desktop.Controls.csproj" Private="false" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>

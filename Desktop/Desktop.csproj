@@ -58,6 +58,7 @@
 
     <ItemGroup>
       <!-- Brings Desktop.Core (and ModuleBase) with it. -->
+      <ProjectReference Include="..\Desktop.Controls\Desktop.Controls.csproj" />
       <ProjectReference Include="..\Desktop.Ui\Desktop.Ui.csproj" />
     </ItemGroup>
 

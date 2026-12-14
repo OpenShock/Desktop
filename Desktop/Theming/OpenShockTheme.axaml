@@ -249,5 +249,5 @@
         <Setter Property="Height" Value="NaN" />
     </Style>
 
-    <StyleInclude Source="avares://OpenShock.Desktop/Theming/Controls.axaml" />
+    <StyleInclude Source="avares://OpenShock.Desktop.Controls/Theming/Controls.axaml" />
 </Styles>
