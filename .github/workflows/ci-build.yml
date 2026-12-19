@@ -16,7 +16,7 @@ permissions:
   actions: write
 
 env:
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
 
 jobs:
 
@@ -47,7 +47,7 @@ jobs:
 
       - name: Run module loader tests
         # TUnit ships its own runner via Microsoft.Testing.Platform; the test project is
-        # an Exe. `dotnet run` invokes that runner directly and works on net10 without the
+        # an Exe. `dotnet run` invokes that runner directly and works on net10+ without the
         # legacy VSTest bridge.
         run: dotnet run --project Desktop.ModuleManager.Tests/Desktop.ModuleManager.Tests.csproj -c Release -- --report-trx --report-trx-filename test-results.trx --results-directory ${{ github.workspace }}/test-results
 
@@ -59,7 +59,7 @@ jobs:
           path: ${{ github.workspace }}/test-results
           if-no-files-found: ignore
 
-  build-windows-maui:
+  build-windows:
     runs-on: windows-latest
     timeout-minutes: 20
 
@@ -71,45 +71,44 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-          
-      - name: Install maui workload for windows
-        run: dotnet workload install maui-windows
 
       - name: Cache NuGet packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
-          key: windows-maui-nuget
+          key: windows-nuget
           restore-keys: |
-            windows-maui-nuget
+            windows-nuget
 
       - name: Publish OpenShock Desktop Windows
-        run: dotnet publish Desktop/Desktop.csproj -c Release-Windows -o ./publish/Windows-Maui
+        run: dotnet publish Desktop/Desktop.csproj -c Release -r win-x64 -o ./publish/Windows
 
       - name: Upload OpenShock Desktop Windows artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: OpenShock Desktop Windows MAUI
-          path: publish/Windows-Maui/*
+          name: OpenShock Desktop Windows
+          path: publish/Windows/*
           retention-days: 1
           if-no-files-found: error
-  
-  installer-windows-maui:
+
+  installer-windows:
     runs-on: windows-latest
-    needs: build-windows-maui
+    needs: build-windows
     timeout-minutes: 10
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The installer takes its icon from the app's assets.
           sparse-checkout: |
             Installer
+            Desktop/Assets/Images
 
       - name: Download artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: OpenShock Desktop Windows MAUI
+          name: OpenShock Desktop Windows
           path: publish/
 
       - name: Create nsis installer
@@ -126,7 +125,7 @@ jobs:
           if-no-files-found: error
 
 
-  build-linux-photino:
+  build-linux:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -143,18 +142,18 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.nuget/packages
-          key: linux-photino-nuget
+          key: linux-nuget
           restore-keys: |
-            linux-photino-nuget
+            linux-nuget
 
-      - name: Publish OpenShock Photino
-        run: dotnet publish Desktop/Desktop.csproj -c Release-Photino -o ./publish/Photino-Linux
+      - name: Publish OpenShock Desktop Linux
+        run: dotnet publish Desktop/Desktop.csproj -c Release -r linux-x64 -o ./publish/Linux
 
-      - name: Upload OpenShock Desktop Photino Linux artifacts
+      - name: Upload OpenShock Desktop Linux artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: OpenShock Desktop Photino Linux
-          path: publish/Photino-Linux/*
+          name: OpenShock Desktop Linux
+          path: publish/Linux/*
           retention-days: 7
           if-no-files-found: error
 
@@ -180,16 +179,16 @@ jobs:
                    "${APPDIR}/usr/share/applications" \
                    "${APPDIR}/usr/share/icons/hicolor/512x512/apps"
 
-          cp -r publish/Photino-Linux/. "${APPDIR}/usr/bin/"
+          cp -r publish/Linux/. "${APPDIR}/usr/bin/"
 
           install -m 0755 packaging/appimage/AppRun "${APPDIR}/AppRun"
           install -m 0644 packaging/appimage/OpenShock.Desktop.desktop \
             "${APPDIR}/usr/share/applications/OpenShock.Desktop.desktop"
           cp packaging/appimage/OpenShock.Desktop.desktop "${APPDIR}/OpenShock.Desktop.desktop"
 
-          install -m 0644 Desktop/wwwroot/images/Icon512.png \
+          install -m 0644 Desktop/Assets/Images/Icon512.png \
             "${APPDIR}/usr/share/icons/hicolor/512x512/apps/openshock-desktop.png"
-          cp Desktop/wwwroot/images/Icon512.png "${APPDIR}/openshock-desktop.png"
+          cp Desktop/Assets/Images/Icon512.png "${APPDIR}/openshock-desktop.png"
 
           # The published binary needs to be executable
           chmod +x "${APPDIR}/usr/bin/OpenShock.Desktop"

@@ -3,8 +3,8 @@
 # Checks or syncs the host dependency list in the module packaging targets file
 # against the full (direct + transitive) dependency tree of the host app.
 #
-# Uses a temporary project with the same PackageReferences as Desktop.csproj and
-# ModuleBase.csproj (with versions resolved from Directory.Packages.props), then
+# Uses a temporary project with the same PackageReferences as Desktop, Desktop.Core,
+# Desktop.Ui and ModuleBase (with versions resolved from Directory.Packages.props), then
 # runs `dotnet list package --include-transitive` to resolve the complete
 # dependency graph.
 #
@@ -23,12 +23,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 DESKTOP_CSPROJ="$REPO_ROOT/Desktop/Desktop.csproj"
+CORE_CSPROJ="$REPO_ROOT/Desktop.Core/Desktop.Core.csproj"
+UI_CSPROJ="$REPO_ROOT/Desktop.Ui/Desktop.Ui.csproj"
 BUILD_PROPS="$REPO_ROOT/Directory.Build.props"
 PACKAGES_PROPS="$REPO_ROOT/Directory.Packages.props"
 TARGETS_FILE="$REPO_ROOT/ModuleBase/build/OpenShock.Desktop.ModuleBase.targets"
 MODULEBASE_CSPROJ="$REPO_ROOT/ModuleBase/ModuleBase.csproj"
 
-for f in "$DESKTOP_CSPROJ" "$BUILD_PROPS" "$PACKAGES_PROPS" "$TARGETS_FILE" "$MODULEBASE_CSPROJ"; do
+for f in "$DESKTOP_CSPROJ" "$CORE_CSPROJ" "$UI_CSPROJ" "$BUILD_PROPS" "$PACKAGES_PROPS" "$TARGETS_FILE" "$MODULEBASE_CSPROJ"; do
   if [[ ! -f "$f" ]]; then
     echo "ERROR: File not found: $f" >&2
     exit 1
@@ -95,11 +97,12 @@ collect_refs() {
 }
 
 collect_refs "$DESKTOP_CSPROJ"
+collect_refs "$CORE_CSPROJ"
+collect_refs "$UI_CSPROJ"
 collect_refs "$MODULEBASE_CSPROJ"
 
-# Create a temporary project to resolve transitive dependencies.
-# We can't run `dotnet list` on Desktop.csproj directly because it may
-# require workloads (Maui) that aren't installed in all environments.
+# Create a temporary project to resolve transitive dependencies, so the result
+# does not depend on Desktop.csproj's build state.
 TMPDIR=$(mktemp -d)
 trap "rm -rf '$TMPDIR'" EXIT
 
@@ -107,18 +110,16 @@ trap "rm -rf '$TMPDIR'" EXIT
 PKG_REFS=""
 for name in "${!DIRECT_REFS[@]}"; do
   version="${DIRECT_REFS[$name]}"
-  # Skip platform-specific packages that need workloads
-  case "$name" in
-    Microsoft.Maui.*|Microsoft.AspNetCore.Components.WebView.Maui|Photino.*)
-      continue ;;
-  esac
   PKG_REFS="$PKG_REFS    <PackageReference Include=\"$name\" Version=\"$version\" />"$'\n'
 done
+
+# Same target framework as the host, so packages that only ship for it still restore.
+HOST_TFM=$(sed -n 's:.*<TargetFramework>\(.*\)</TargetFramework>.*:\1:p' "$DESKTOP_CSPROJ" | head -n 1)
 
 cat > "$TMPDIR/HostDeps.csproj" <<CSPROJ
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>$HOST_TFM</TargetFramework>
     <OutputType>Library</OutputType>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
@@ -141,14 +142,6 @@ LIST_OUTPUT=$(dotnet list "$TMPDIR/HostDeps.csproj" package --include-transitive
 
 # Parse the JSON output to build the full dependency map
 declare -A HOST_DEPS
-
-# Add platform-specific packages we skipped (they're still host-provided)
-for name in "${!DIRECT_REFS[@]}"; do
-  case "$name" in
-    Microsoft.Maui.*|Microsoft.AspNetCore.Components.WebView.Maui|Photino.*)
-      HOST_DEPS["$name"]="${DIRECT_REFS[$name]}" ;;
-  esac
-done
 
 # Parse top-level and transitive packages from JSON
 # Format: "id": "PackageName" followed by "resolvedVersion": "X.Y.Z"

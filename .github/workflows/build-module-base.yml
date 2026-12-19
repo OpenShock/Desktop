@@ -12,7 +12,7 @@ on:
 name: build-module-base
 
 env:
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   REGISTRY: ghcr.io
 
 jobs:
@@ -68,6 +68,9 @@ jobs:
 
       - name: Build and Pack ModuleBase
         run: dotnet build ModuleBase/ModuleBase.csproj -c Release -o ./publish/ModuleBase -p:PackageVersion=${{ steps.version.outputs.package_version }}
+
+      - name: Build and Pack Controls
+        run: dotnet build Desktop.Controls/Desktop.Controls.csproj -c Release -o ./publish/ModuleBase -p:PackageVersion=${{ steps.version.outputs.package_version }}
 
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

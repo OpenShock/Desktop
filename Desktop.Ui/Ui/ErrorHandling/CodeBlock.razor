@@ -1,0 +1,66 @@
+﻿@inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<MudPaper Class="rounded-lg mud-paper-padding ex-code-block" Outlined="true">
+    <pre class="code">
+                @Value
+    </pre>
+    @if (ShowCopyButton)
+    {
+        <MudIconButton Icon="@Icons.Material.Outlined.FileCopy" Size="Size.Small" Class="copy-code-button"
+                       @onclick="CopyTextToClipboard"/>
+    }
+</MudPaper>
+
+<style>
+    .ex-code-block {
+        position: relative;
+        background-color: #2a2a2a;
+        width: 100%;
+    }
+
+    .ex-code-block .code {
+        outline: 0;
+
+        background-color: #2a2a2a;
+        color: var(--mud-palette-text-primary);
+        border-radius: 5px;
+        text-align: left;
+        overflow: auto;
+    }
+
+    .ex-code-block .copy-code-button {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background: var(--mud-palette-surface);
+    }
+</style>
+
+@code {
+    [Parameter] public required string Value { get; set; }
+    
+    [Parameter] public bool ShowCopyButton { get; set; } = true;
+
+    private async Task CopyTextToClipboard()
+    {
+        // The page is served from http://127.0.0.1, which browsers treat as a secure context.
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Value);
+        }
+        catch (JSDisconnectedException)
+        {
+            return; // The page is going away, nobody is left to tell.
+        }
+        catch (JSException)
+        {
+            // writeText rejects when the page lacks focus or clipboard permission.
+            Snackbar.Add("Could not copy to clipboard", Severity.Error);
+            return;
+        }
+
+        Snackbar.Add("Copied to clipboard", Severity.Success);
+    }
+
+}

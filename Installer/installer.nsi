@@ -51,8 +51,8 @@
 ;--------------------------------
 ;Icons
 
-    !define MUI_ICON "..\publish\wwwroot\images\openshock-icon.ico"
-    !define MUI_UNICON "..\publish\wwwroot\images\openshock-icon.ico"
+    !define MUI_ICON "..\Desktop\Assets\Images\openshock-icon.ico"
+    !define MUI_UNICON "..\Desktop\Assets\Images\openshock-icon.ico"
 
 ;--------------------------------
 ;Pages
@@ -170,7 +170,7 @@ Section "Install" SecInstall
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenShock" "DisplayName" "OpenShock Desktop"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenShock" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenShock" "DisplayIcon" "$\"$INSTDIR\wwwroot\images\openshock-icon.ico$\""
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenShock" "DisplayIcon" "$\"$INSTDIR\OpenShock.Desktop.exe$\",0"
 
     ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
     IntFmt $0 "0x%08X" $0
@@ -182,7 +182,7 @@ Section "Install" SecInstall
     WriteRegStr HKCU "Software\Classes\OpenShock" "" "URL:OpenShock"
     WriteRegStr HKCU "Software\Classes\OpenShock" "FriendlyTypeName" "OpenShock"
     WriteRegStr HKCU "Software\Classes\OpenShock" "URL Protocol" ""
-    WriteRegExpandStr HKCU "Software\Classes\OpenShock\DefaultIcon" "" "$INSTDIR\wwwroot\images\openshock-icon.ico"
+    WriteRegExpandStr HKCU "Software\Classes\OpenShock\DefaultIcon" "" "$INSTDIR\OpenShock.Desktop.exe,0"
     WriteRegStr HKCU "Software\Classes\OpenShock\shell" "" "open"
     WriteRegStr HKCU "Software\Classes\OpenShock\shell\open" "FriendlyAppName" "OpenShock Desktop"
     WriteRegStr HKCU "Software\Classes\OpenShock\shell\open\command" "" '"$INSTDIR\OpenShock.Desktop.exe" --uri="%1"'

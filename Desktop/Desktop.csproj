@@ -1,76 +1,53 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <!--
+          Stays Exe: Microsoft.AspNetCore.App.Internal.Assets only adds _framework/blazor.web.js to projects whose
+          OutputType is exactly 'Exe'. The Windows apphost still gets the GUI subsystem (no console window) through
+          _UseWindowsGraphicalUserInterface below, which is what WinExe would set.
+        -->
         <OutputType>Exe</OutputType>
-        <SingleProject>true</SingleProject>
+        <StartupObject>OpenShock.Desktop.Platforms.AvaloniaShell.AvaloniaEntryPoint</StartupObject>
         <EnableDefaultCssItems>false</EnableDefaultCssItems>
-        <ApplicationTitle>OpenShock</ApplicationTitle>
 
         <AssemblyName>OpenShock.Desktop</AssemblyName>
         <RootNamespace>OpenShock.Desktop</RootNamespace>
-        
-        <ApplicationIcon>wwwroot/images/openshock-icon.ico</ApplicationIcon>
-        <SelfContained>true</SelfContained>
 
-        <PackageIcon>wwwroot/images/Icon512.png</PackageIcon>
+        <ApplicationIcon>Assets/Images/openshock-icon.ico</ApplicationIcon>
+        <!-- Without the supported OS list, NativeWebView cannot create its child window on Windows. -->
+        <ApplicationManifest>Platforms/AvaloniaShell/app.manifest</ApplicationManifest>
+        <SelfContained>true</SelfContained>
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+        <!-- After RuntimeIdentifier, which it depends on. -->
+        <_UseWindowsGraphicalUserInterface Condition="$(RuntimeIdentifier.StartsWith('win'))">true</_UseWindowsGraphicalUserInterface>
+
+        <PackageIcon>Assets/Images/Icon512.png</PackageIcon>
 
         <ResourceLanguages>en</ResourceLanguages>
         <SatelliteResourceLanguages>en-US;en</SatelliteResourceLanguages>
         <IsPackable>false</IsPackable>
-
-        <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
-
-        <Configurations>Release-Windows;Debug-Windows;Release-Photino;Debug-Photino</Configurations>
-
-        <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
-        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)' == 'Debug-Windows' Or '$(Configuration)' == 'Release-Windows'">
-        <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
-        <WindowsPackageType>None</WindowsPackageType>
-        <UseMaui>true</UseMaui>
-        <DefineConstants>MAUI</DefineConstants>
-        <StartupObject>OpenShock.Desktop.Platforms.Windows.WindowsEntryPoint</StartupObject>
-        <SkipValidateMauiImplicitPackageReferences>true</SkipValidateMauiImplicitPackageReferences>
-    </PropertyGroup>
-
-    <ItemGroup Condition="'$(Configuration)' == 'Debug-Windows' Or '$(Configuration)' == 'Release-Windows'">
-        <PackageReference Include="Microsoft.Maui.Controls" />
-        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
-    </ItemGroup>
-
-    <PropertyGroup Condition="'$(Configuration)' == 'Debug-Photino' Or '$(Configuration)' == 'Release-Photino'">
-        <TargetFramework>net10.0</TargetFramework>
-        <StartupObject>OpenShock.Desktop.Platforms.Photino.PhotinoEntryPoint</StartupObject>
-        <DefineConstants>PHOTINO</DefineConstants>
-        <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
-    </PropertyGroup>
-
-    <ItemGroup Condition="'$(Configuration)' == 'Debug-Photino' Or '$(Configuration)' == 'Release-Photino'">
-        <PackageReference Include="Photino.Blazor" />
+    <!-- Avalonia shell. The Blazor UI is served by Blazor Server on loopback and shown in a NativeWebView. -->
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Desktop" />
+        <PackageReference Include="Avalonia.Themes.Fluent" />
+        <PackageReference Include="Avalonia.Fonts.Inter" />
+        <PackageReference Include="Avalonia.Controls.WebView" />
+        <PackageReference Include="CommunityToolkit.Mvvm" />
+        <PackageReference Include="Svg.Controls.Skia.Avalonia" />
     </ItemGroup>
 
     <ItemGroup>
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Compiles Styles/*.scss into wwwroot/css. -->
         <PackageReference Include="AspNetCore.SassCompiler" />
-        <PackageReference Include="CommandLineParser" />
-        <PackageReference Include="dnlib" />
-        <PackageReference Include="MudBlazor" />
-        <PackageReference Include="OneOf" />
-        <PackageReference Include="Semver" />
-        <PackageReference Include="Serilog" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
-        <PackageReference Include="Serilog.Extensions.Hosting" />
-        <PackageReference Include="Serilog.Extensions.Logging" />
-        <PackageReference Include="Serilog.Sinks.Console" />
-        <PackageReference Include="Serilog.Sinks.Debug" />
-        <PackageReference Include="OpenShock.Internal.Common" />
-        <PackageReference Include="OpenShock.SDK.CSharp" />
-        <PackageReference Include="OpenShock.SDK.CSharp.Hub" />
-        <PackageReference Include="OpenShock.SDK.CSharp.Live" />
-        <PackageReference Include="Serilog.Sinks.File" />
-        <PackageReference Include="System.Reactive" />
     </ItemGroup>
 
     <ItemGroup>
@@ -80,12 +57,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\ModuleBase\ModuleBase.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\deps\MudBlazor\MudBlazor.min.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\deps\MudBlazor\MudBlazor.min.js" />
+      <!-- Brings Desktop.Core (and ModuleBase) with it. -->
+      <ProjectReference Include="..\Desktop.Controls\Desktop.Controls.csproj" />
+      <ProjectReference Include="..\Desktop.Ui\Desktop.Ui.csproj" />
     </ItemGroup>
 
     <ItemGroup>
